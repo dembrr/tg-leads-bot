@@ -8,8 +8,13 @@ In a private Telegram chat, `/start` asks for a name, a phone number, a service,
 
 The bot saves each lead to the first worksheet in Google Sheets when both Sheets settings are present. Otherwise it writes to SQLite. After saving, it sends a plain-text summary to each configured admin.
 
+The dialog (test run on a VPS, test phone number):
+
 ![dialog](docs/dialog.png)
-![sheet](docs/sheet.png)
+
+After the service is picked the buttons are replaced with the choice. The admin gets a plain-text card:
+
+![result](docs/result.png)
 
 ## Quick start locally
 
