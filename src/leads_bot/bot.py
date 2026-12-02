@@ -121,6 +121,8 @@ def build_router(cfg: Config, storage: LeadStorage) -> Router:
         await state.update_data(service=cfg.services[index])
         await state.set_state(LeadForm.comment)
         await callback.answer()
+        # Replace the buttons with the chosen service so the chat shows what was picked.
+        await callback.message.edit_text(f"Услуга: {cfg.services[index]}", reply_markup=None)
         await callback.message.answer(
             "Добавьте комментарий или отправьте /skip.",
             reply_markup=ReplyKeyboardRemove(),
